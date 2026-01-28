@@ -1,0 +1,7 @@
+# PURPOSE
+
+# For analyzing which users are targetted most during failed authentication attempts.
+# Helps identify high risk accounts.
+
+
+index=lab sourcetype=linux_secure ("Failed password for" OR "Invalid User") | rex "for (invalid user )?(?<user>\S+)" | stats count by user | sort -count

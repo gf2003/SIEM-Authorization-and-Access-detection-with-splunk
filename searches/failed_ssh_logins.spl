@@ -1,0 +1,11 @@
+# PURPOSE
+
+# Detects failed SSH authentication attempts and invalid user access.
+# This search identifies potential brute-force activity, shows username and IP for auth.log
+# Identifies suspicious login behavior
+
+
+
+
+
+index=lab sourcetype=linux_secure ("Failed password" OR "Invalid user") | rex "Failed password for (invalid user )?(?<user>\S+) from (?<src>\S+)" | stats count by user src host | sort -count

@@ -1,0 +1,5 @@
+# PURPOSE
+
+# Scheduled for alerting
+
+index=lab sourcetype=linux_secure ("Failed password" OR "Invalid User") | rex "from (?<src>\S+)" | stats count by src | where count >= 5

@@ -1,0 +1,7 @@
+#PURPOSE
+
+# Identifies the IP generating highest numbers of failed SSH authentication.
+# For spotting attacking hosts and using blocking actions against them.
+
+index=lab sourcetype=linux_secure ("Failed password" OR "Invalid User") | rex "from (?<src>\S+)" | stats count by src | sort -count
+ 

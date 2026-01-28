@@ -1,0 +1,13 @@
+# PURPOSE
+
+# Monitors priviledged command execution using sudo.
+# tracks users performing priviledged actions.
+# supporting detection of authorized or unexpected priviledged usage.
+
+
+
+
+
+index=lab sourcetype=linux_secure "sudo:" | rex "sudo:\s+(?<user>\S+)\s+:" | stats count by user host | sort -count
+
+# in the results in screenshot "vboxuser is my account on virtualbox linux OS" 
